@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#F9F9F7" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Checklist Umrah" />
+  <title>Checklist Perlengkapan Laki-Laki</title>
+  <!-- Font Ghibli-friendly: Quicksand & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Quicksand:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Nunito', 'Quicksand', '-apple-system', 'sans-serif'],
+            display: ['Quicksand', 'Nunito', 'sans-serif'],
+          },
+          colors: {
+            paper: '#F6F1E7',
+            sheet: '#FFFCF6',
+            ink: '#3B2F2F',
+            muted: '#6E5F55',
+            line: '#3B2F2F',
+            forest: {
+              DEFAULT: '#4A7C59',
+              light: '#E6F0E8',
+              hover: '#3D684A',
+              dark: '#88C09B',
+            },
+            sky: {
+              soft: '#DCEBF2',
+              night: '#1B2430',
+            },
+            sun: '#F2C14E',
+          },
+          boxShadow: {
+            sheet: '0 6px 0 rgba(59, 47, 47, 0.14)',
+            btn: '0 3px 0 rgba(59, 47, 47, 0.18)',
+          },
+        },
+      },
+    };
+  </script>
+  <script>
+    // Terapkan tema tersimpan lebih awal untuk mencegah kedipan putih
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('checklist_theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    /* Ghibli-inspired tactile & storybook motion */
+    :root {
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    body {
+      touch-action: pan-x pan-y;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(242, 193, 78, 0.14) 0%, transparent 32%),
+        radial-gradient(circle at 88% 16%, rgba(141, 189, 198, 0.2) 0%, transparent 30%),
+        linear-gradient(180deg, #DCEBF2 0%, #EEF2EC 38%, #F6F1E7 100%);
+      background-attachment: fixed;
+    }
+    .dark body {
+      background-image:
+        radial-gradient(circle at 15% 12%, rgba(242, 193, 78, 0.12) 0%, transparent 25%),
+        radial-gradient(circle at 82% 22%, rgba(136, 192, 155, 0.08) 0%, transparent 30%),
+        linear-gradient(180deg, #161E29 0%, #1C252E 50%, #181D1B 100%);
+    }
+
+    /* Storybook tactile borders & shadows */
+    .ghibli-card {
+      border: 2px solid #3B2F2F;
+      box-shadow: 0 5px 0 rgba(59, 47, 47, 0.16);
+    }
+    .dark .ghibli-card {
+      border: 2px solid #4A5A53;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.35);
+    }
+
+    .ghibli-btn {
+      border: 2px solid #3B2F2F;
+      box-shadow: 0 2.5px 0 rgba(59, 47, 47, 0.18);
+    }
+    .ghibli-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 0.5px 0 rgba(59, 47, 47, 0.18);
+    }
+    .dark .ghibli-btn {
+      border-color: #4A5A53;
+      box-shadow: 0 2.5px 0 rgba(0, 0, 0, 0.35);
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+    button {
+      transition: background-color 0.16s var(--ease-out-quart), border-color 0.16s var(--ease-out-quart), color 0.16s var(--ease-out-quart), transform 0.14s var(--ease-out-quart), box-shadow 0.14s var(--ease-out-quart);
+    }
+
+    /* Cloud floating animation */
+    @keyframes floatCloud {
+      0%, 100% { transform: translateX(0px) translateY(0px); }
+      50% { transform: translateX(8px) translateY(-3px); }
+    }
+    .cloud-float {
+      animation: floatCloud 7s ease-in-out infinite;
+    }
+    .cloud-float-slow {
+      animation: floatCloud 10s ease-in-out infinite reverse;
+    }
+
+    /* Transisi checkbox bergaya stiker kartun */
+    .check-box {
+      transition: background-color 0.18s var(--ease-out-quart), border-color 0.18s var(--ease-out-quart), transform 0.2s var(--ease-spring);
+    }
+    .check-row:active .check-box {
+      transform: scale(0.88);
+    }
+    .check-icon {
+      stroke-dasharray: 24;
+      stroke-dashoffset: 24;
+      transition: stroke-dashoffset 0.22s var(--ease-out-expo) 0.03s;
+    }
+    .is-checked .check-icon {
+      stroke-dashoffset: 0;
+    }
+
+    /* Sembunyikan scrollbar horizontal pada category pills */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Smooth item entrance */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-in-row {
+      animation: fadeSlideUp 0.28s var(--ease-out-expo) both;
+    }
+
+    /* Progress bar shimmer & smooth spring */
+    #progress-bar {
+      transition: width 0.5s var(--ease-out-expo);
+    }
+
+    /* Modal entrance */
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95) translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+    #reset-modal.flex > div {
+      animation: modalIn 0.24s var(--ease-out-expo) both;
+    }
+
+    /* Filter indicator transition */
+    .filter-btn {
+      position: relative;
+      transition: color 0.18s ease, transform 0.12s var(--ease-out-quart);
+    }
+
+    .item-title {
+      transition: color 0.22s var(--ease-out-quart);
+    }
+    .is-checked .item-title {
+      text-decoration: line-through;
+      text-decoration-color: #A3A39A;
+      color: #96968D;
+    }
+    .dark .is-checked .item-title {
+      text-decoration-color: #52524C;
+      color: #66665E;
+    }
+    .is-checked .item-note {
+      opacity: 0.45;
+      transition: opacity 0.22s ease;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D4D4CC;
+      border-radius: 3px;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: #2E2E2A;
+    }
+  </style>
+</head>
+<body class="bg-paper dark:bg-[#181D1B] text-ink dark:text-[#F4EFE4] font-sans min-h-screen antialiased selection:bg-forest/20 dark:selection:bg-forest-dark/30 transition-colors duration-200 overflow-x-hidden">
+  <!-- Decorative Ghibli Clouds Background -->
+  <div class="pointer-events-none fixed inset-x-0 top-0 h-56 overflow-hidden opacity-60 dark:opacity-15 z-0" aria-hidden="true">
+    <svg class="cloud-float absolute top-6 left-4 w-28 h-12 text-white fill-current" viewBox="0 0 120 48">
+      <path d="M18 42h84a14 14 0 0 0 4-27.4A20 20 0 0 0 68 8a18 18 0 0 0-34 6.5A14 14 0 0 0 18 42z"/>
+    </svg>
+    <svg class="cloud-float-slow absolute top-14 right-6 w-24 h-10 text-white fill-current" viewBox="0 0 120 48">
+      <path d="M18 42h84a14 14 0 0 0 4-27.4A20 20 0 0 0 68 8a18 18 0 0 0-34 6.5A14 14 0 0 0 18 42z"/>
+    </svg>
+  </div>
+
+  <!-- Mobile Sidebar Overlay -->
+  <div
+    id="sidebar-overlay"
+    class="fixed inset-0 z-40 hidden bg-black/40 backdrop-blur-[1px] transition-opacity"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Mobile Sidebar Drawer -->
+  <aside
+    id="mobile-sidebar"
+    class="fixed inset-y-0 left-0 z-50 w-72 max-w-[82vw] -translate-x-full transition-transform duration-300 ease-out bg-sheet dark:bg-[#1E2623] border-r-2 border-ink dark:border-[#4A5A53] shadow-xl flex flex-col"
+    aria-label="Menu navigasi"
+  >
+    <div class="flex items-center justify-between px-5 py-4 border-b-2 border-ink/15 dark:border-[#394641] bg-paper/70 dark:bg-black/20">
+      <div>
+        <p class="font-display text-base font-bold text-ink dark:text-white leading-tight">Menu Umrah</p>
+        <p class="text-[11px] font-semibold text-muted dark:text-[#A3B0A8]">Panduan &amp; Checklist</p>
+      </div>
+      <button
+        id="btn-sidebar-close"
+        type="button"
+        aria-label="Tutup menu"
+        class="ghibli-btn inline-flex items-center justify-center w-8 h-8 rounded-xl bg-sheet dark:bg-[#232F2B] text-ink dark:text-[#E6E0D4] cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="p-3 space-y-2 flex-1">
+      <button
+        type="button"
+        data-view="packing"
+        class="sidebar-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-left font-display text-sm font-bold transition cursor-pointer bg-forest text-white dark:bg-forest-dark dark:text-[#161E29]"
+      >
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+        </svg>
+        <span>Persiapan Umrah</span>
+      </button>
+
+      <button
+        type="button"
+        data-view="checkin"
+        class="sidebar-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-left font-display text-sm font-bold transition cursor-pointer text-ink dark:text-[#D5DDD8] hover:bg-forest-light dark:hover:bg-[#2A3732]"
+      >
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+        <span>Persiapan Check-In</span>
+      </button>
+
+      <button
+        type="button"
+        data-view="itinerary"
+        class="sidebar-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-left font-display text-sm font-bold transition cursor-pointer text-ink dark:text-[#D5DDD8] hover:bg-forest-light dark:hover:bg-[#2A3732]"
+      >
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+        <span>Itinerary</span>
+      </button>
+    </nav>
+
+    <div class="p-4 border-t-2 border-ink/10 dark:border-[#394641] space-y-3">
+      <div class="flex items-center justify-between gap-3">
+        <span id="sidebar-lang-label" class="text-xs font-bold text-ink dark:text-[#D5DDD8]">Bahasa</span>
+        <button
+          id="btn-lang-toggle"
+          type="button"
+          aria-label="Ubah bahasa / Change language"
+          title="ID / EN"
+          class="ghibli-btn inline-flex items-center gap-1.5 h-8 px-3 rounded-xl bg-paper dark:bg-[#232F2B] text-[11px] font-extrabold tracking-wide text-ink dark:text-[#E6E0D4] cursor-pointer"
+        >
+          <span>ID / EN</span>
+        </button>
+      </div>
+      <p id="sidebar-footer-text" class="text-[11px] font-semibold text-muted dark:text-[#8FA097]">
+        Data tersimpan otomatis di perangkat Anda.
+      </p>
+    </div>
+  </aside>
+
+  <div class="relative z-10 max-w-xl mx-auto px-4 sm:px-5 py-8 sm:py-12">
+    
+    <!-- Header -->
+    <header class="mb-6">
+      <div class="flex items-start justify-between gap-4">
+        <div class="flex items-start gap-2.5 min-w-0">
+          <!-- Sidebar Toggle Button -->
+          <button
+            id="btn-sidebar-open"
+            type="button"
+            aria-label="Buka menu navigasi"
+            title="Menu"
+            class="ghibli-btn mt-1 inline-flex items-center justify-center w-9 h-9 rounded-xl bg-sheet dark:bg-[#232F2B] text-ink dark:text-[#E6E0D4] shrink-0 cursor-pointer"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+            </svg>
+          </button>
+          <div class="min-w-0">
+            <span id="page-badge" class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-forest dark:text-forest-dark bg-sheet/85 dark:bg-[#232F2B] border border-forest/30 dark:border-forest-dark/30 px-2.5 py-0.5 rounded-full mb-2">
+              Persiapan Umrah
+            </span>
+            <h1 id="page-title" class="font-display text-2xl sm:text-[28px] font-bold tracking-tight text-ink dark:text-white leading-tight drop-shadow-[0_1px_0_rgba(255,255,255,0.6)] dark:drop-shadow-none">
+              Perlengkapan Laki-Laki
+            </h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 pt-1 shrink-0">
+          <!-- PWA Install Button (Icon Only) -->
+          <button
+            id="btn-pwa-install"
+            type="button"
+            aria-label="Instal aplikasi"
+            title="Instal aplikasi"
+            class="ghibli-btn hidden items-center justify-center w-9 h-9 rounded-xl text-white bg-forest hover:bg-forest-hover dark:bg-forest-dark dark:text-[#161E29] cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+          </button>
+
+          <!-- Dark Mode Toggle -->
+          <button
+            id="btn-theme-toggle"
+            type="button"
+            aria-label="Ubah tema"
+            title="Ubah tema"
+            class="ghibli-btn inline-flex items-center justify-center w-9 h-9 rounded-xl bg-sheet dark:bg-[#232F2B] text-ink dark:text-sun hover:bg-sun/20 cursor-pointer"
+          >
+            <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+
+          <!-- Reset Button -->
+          <button
+            id="btn-reset-open"
+            type="button"
+            class="ghibli-btn h-9 px-3 text-xs font-bold text-ink hover:text-rose-700 dark:text-[#E6E0D4] dark:hover:text-rose-300 bg-sheet dark:bg-[#232F2B] rounded-xl cursor-pointer"
+          >
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <div id="packing-header-controls">
+      <!-- Gender Tabs Switcher -->
+      <div class="mt-4 flex p-1 rounded-2xl bg-sheet/90 dark:bg-[#222B28] border-2 border-ink/80 dark:border-[#4A5A53] shadow-btn" role="tablist" aria-label="Pilih daftar perlengkapan">
+        <button
+          type="button"
+          data-gender-tab="male"
+          class="gender-tab flex-1 py-2 px-3 rounded-xl font-display text-sm font-bold transition cursor-pointer bg-forest dark:bg-forest-dark text-white dark:text-[#161E29]"
+        >
+          Laki-Laki
+        </button>
+        <button
+          type="button"
+          data-gender-tab="female"
+          class="gender-tab flex-1 py-2 px-3 rounded-xl font-display text-sm font-bold transition cursor-pointer text-muted dark:text-[#A3B0A8] hover:text-ink dark:hover:text-white"
+        >
+          Perempuan
+        </button>
+      </div>
+
+      <!-- Progress Summary Card -->
+      <div class="ghibli-card mt-4 p-4 rounded-2xl bg-sheet dark:bg-[#222B28]">
+        <div class="flex items-end justify-between gap-4 mb-2.5">
+          <div>
+            <p class="font-display text-xl font-bold tabular-nums text-ink dark:text-white leading-none" id="progress-count">0 / 21</p>
+            <p class="text-xs font-semibold text-muted dark:text-[#A3B0A8] mt-1" id="progress-status">Mulai siapkan perlengkapan Anda.</p>
+          </div>
+          <span class="font-display text-lg font-bold tabular-nums text-forest dark:text-forest-dark leading-none" id="progress-percent">0%</span>
+        </div>
+        <div class="w-full h-3 rounded-full bg-paper dark:bg-[#19211E] border border-ink/20 dark:border-[#4A5A53] overflow-hidden">
+          <div
+            id="progress-bar"
+            class="h-full rounded-full bg-forest dark:bg-forest-dark"
+            style="width: 0%"
+          ></div>
+        </div>
+      </div>
+
+      <!-- Search & Quick Category Jump -->
+      <div class="mt-4 space-y-2.5">
+        <div class="relative">
+          <svg class="w-4 h-4 text-muted dark:text-[#8FA097] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Cari barang (misal: ihram, charger, sandal)..."
+            class="ghibli-card w-full pl-10 pr-4 py-2.5 rounded-2xl bg-sheet dark:bg-[#222B28] text-base sm:text-sm font-medium text-ink dark:text-white placeholder:text-muted/70 dark:placeholder:text-[#7D8C84] focus:outline-none focus:ring-2 focus:ring-forest/35 dark:focus:ring-forest-dark/35 transition"
+          />
+        </div>
+        <div id="category-pills" class="flex items-center gap-2 overflow-x-auto pb-1.5 pt-0.5 no-scrollbar">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+      </div>
+    </header>
+
+    <!-- View: Persiapan Umrah (Packing Checklist) -->
+    <div id="view-packing">
+    <!-- Main Checklist Sheet -->
+    <div class="ghibli-card bg-sheet dark:bg-[#222B28] rounded-3xl overflow-hidden">
+      <!-- Filter Tabs inside sheet header -->
+      <nav class="flex items-center justify-between px-4 sm:px-5 pt-3 border-b-2 border-ink/15 dark:border-[#394641] bg-paper/70 dark:bg-black/15" aria-label="Filter daftar">
+        <div class="flex items-center gap-5" role="tablist">
+          <button
+            type="button"
+            data-filter="all"
+            class="filter-btn pb-2.5 text-sm font-medium border-b-2 -mb-[1px] transition cursor-pointer border-forest dark:border-forest-dark text-ink dark:text-white"
+          >
+            Semua <span id="count-all" class="text-xs text-muted dark:text-[#8E8E86] ml-0.5 tabular-nums">21</span>
+          </button>
+          <button
+            type="button"
+            data-filter="pending"
+            class="filter-btn pb-2.5 text-sm font-medium border-b-2 -mb-[1px] transition cursor-pointer border-transparent text-muted dark:text-[#8E8E86] hover:text-ink dark:hover:text-white"
+          >
+            Belum <span id="count-pending" class="text-xs opacity-70 ml-0.5 tabular-nums">21</span>
+          </button>
+          <button
+            type="button"
+            data-filter="done"
+            class="filter-btn pb-2.5 text-sm font-medium border-b-2 -mb-[1px] transition cursor-pointer border-transparent text-muted dark:text-[#8E8E86] hover:text-ink dark:hover:text-white"
+          >
+            Sudah <span id="count-done" class="text-xs opacity-70 ml-0.5 tabular-nums">0</span>
+          </button>
+        </div>
+
+        <span id="save-indicator" class="pb-2.5 text-[11px] font-medium text-forest dark:text-forest-dark transition-opacity duration-300 opacity-0">
+          Tersimpan
+        </span>
+      </nav>
+
+      <!-- Checklist Container (Grouped by Category) -->
+      <main id="checklist-container" aria-live="polite">
+        <!-- Items rendered dynamically -->
+      </main>
+
+      <!-- Empty Filter State -->
+      <div id="empty-state" class="hidden py-14 px-6 text-center">
+        <p id="empty-state-text" class="text-sm text-muted dark:text-[#8E8E86]">Tidak ada item di kategori ini.</p>
+      </div>
+
+      <!-- Add Custom Item Form (Integrated footer inside sheet) -->
+      <section class="p-4 sm:p-5 bg-paper/70 dark:bg-black/15 border-t-2 border-ink/15 dark:border-[#394641]">
+        <form id="add-item-form" class="space-y-2">
+          <div class="flex items-center gap-2">
+            <input
+              id="new-item-title"
+              type="text"
+              required
+              placeholder="Tambah barang pribadi baru..."
+              class="flex-1 bg-sheet dark:bg-[#19211E] border-2 border-ink/70 dark:border-[#4A5A53] rounded-xl px-3.5 py-2.5 text-base sm:text-sm font-medium text-ink dark:text-white placeholder:text-muted/70 dark:placeholder:text-[#7D8C84] focus:outline-none focus:border-forest dark:focus:border-forest-dark transition"
+            />
+            <button
+              type="submit"
+              class="ghibli-btn px-4 py-2.5 rounded-xl bg-forest hover:bg-forest-hover dark:bg-forest-dark dark:text-[#161E29] text-white text-sm font-bold cursor-pointer shrink-0"
+            >
+              Tambah
+            </button>
+          </div>
+          <input
+            id="new-item-note"
+            type="text"
+            placeholder="Catatan tambahan (opsional)"
+            class="w-full bg-transparent px-1 text-base sm:text-xs font-medium text-muted dark:text-[#A3B0A8] placeholder:text-muted/60 dark:placeholder:text-[#68756E] focus:outline-none"
+          />
+        </form>
+      </section>
+    </div>
+
+    <!-- Footer Note -->
+    <footer class="mt-6 px-2 text-center">
+      <p class="text-xs font-semibold text-muted dark:text-[#A3B0A8] leading-relaxed">
+        Silahkan bagi para calon jamaah bisa disesuaikan dengan kebutuhan masing-masing jika ada yang dibutuhkan pribadi.
+      </p>
+    </footer>
+    </div>
+
+    <!-- View: Persiapan Check-In -->
+    <div id="view-checkin" class="hidden space-y-4">
+      <!-- Check-In Documents Checklist Card -->
+      <section class="ghibli-card bg-sheet dark:bg-[#222B28] rounded-3xl overflow-hidden">
+        <div class="flex items-center justify-between px-5 py-3 bg-forest-light/75 dark:bg-[#1B2421] border-b-2 border-ink/10 dark:border-[#394641]">
+          <h2 class="font-display text-xs font-bold uppercase tracking-[0.08em] text-forest dark:text-forest-dark">
+            📋 Dokumen Check-In
+          </h2>
+          <span id="checkin-progress" class="text-[11px] font-bold tabular-nums text-forest dark:text-forest-dark bg-sheet/80 dark:bg-[#232F2B] px-2.5 py-0.5 rounded-full border border-forest/20 dark:border-forest-dark/20">
+            0/4
+          </span>
+        </div>
+
+        <div id="checkin-list" class="divide-y divide-ink/10 dark:divide-[#2E3834]">
+          <!-- Rendered dynamically -->
+        </div>
+      </section>
+
+      <!-- Warning Box -->
+      <section class="ghibli-card bg-amber-50 dark:bg-amber-950/35 border-amber-700/60 dark:border-amber-500/40 rounded-2xl p-4 flex items-start gap-3">
+        <span class="text-lg leading-none mt-0.5">⚠️</span>
+        <p class="text-xs sm:text-sm font-semibold text-amber-950 dark:text-amber-200 leading-relaxed">
+          Mohon seluruh dokumen disimpan di <strong>tas tangan</strong> yang mudah dijangkau dan jangan dimasukkan ke dalam koper bagasi.
+        </p>
+      </section>
+    </div>
+
+    <!-- View: Itinerary -->
+    <div id="view-itinerary" class="hidden space-y-4">
+      <!-- Trip Date Summary -->
+      <section class="ghibli-card bg-sheet dark:bg-[#222B28] rounded-3xl p-4 text-center">
+        <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-forest dark:text-forest-dark">
+          Spesial Tahun Baru
+        </p>
+        <p class="font-display text-base sm:text-lg font-bold text-ink dark:text-white mt-0.5">
+          26 Desember 2026 – 5 Januari 2027
+        </p>
+      </section>
+
+      <!-- Itinerary List Container -->
+      <div id="itinerary-container" class="space-y-4">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Itinerary Note -->
+      <section class="ghibli-card bg-forest-light/70 dark:bg-[#1B2421] border-forest/30 dark:border-forest-dark/30 rounded-2xl p-4">
+        <p class="font-display text-[11px] font-bold uppercase tracking-[0.1em] text-forest dark:text-forest-dark mb-1">
+          Catatan
+        </p>
+        <p class="text-xs sm:text-sm font-semibold italic text-ink/85 dark:text-[#D5DDD8] leading-relaxed">
+          Jadwal dapat berubah menyesuaikan kondisi penerbangan dan situasi di lapangan.
+        </p>
+      </section>
+    </div>
+  </div>
+
+  <!-- Custom Reset Confirmation Modal -->
+  <div
+    id="reset-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-[1px] px-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="reset-modal-title"
+  >
+    <div class="ghibli-card w-full max-w-sm rounded-3xl bg-sheet dark:bg-[#222B28] p-5 text-center">
+      <h3 id="reset-modal-title" class="font-display text-lg font-bold text-ink dark:text-white">
+        Reset Centang?
+      </h3>
+      <p class="mt-1.5 text-xs sm:text-sm text-muted dark:text-[#A3B0A8] leading-relaxed">
+        Semua tanda centang pada daftar ini akan dikosongkan. Barang tambahan dan catatan pribadi tetap tersimpan.
+      </p>
+      <div class="mt-5 flex items-center gap-2.5">
+        <button
+          id="btn-reset-cancel"
+          type="button"
+          class="ghibli-btn flex-1 py-2.5 rounded-xl bg-paper dark:bg-[#19211E] text-sm font-bold text-ink dark:text-[#E6E0D4] cursor-pointer"
+        >
+          Batal
+        </button>
+        <button
+          id="btn-reset-confirm"
+          type="button"
+          class="ghibli-btn flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-sm font-bold text-white cursor-pointer"
+        >
+          Ya, Reset
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEYS = {
+      male: 'checklist_perlengkapan_lakilaki_v1',
+      female: 'checklist_perlengkapan_perempuan_v1',
+    };
+    const ACTIVE_TAB_KEY = 'checklist_active_gender_tab';
+    const ACTIVE_VIEW_KEY = 'checklist_active_view';
+    const CHECKIN_STORAGE_KEY = 'checklist_dokumen_checkin_v1';
+    const LANG_STORAGE_KEY = 'checklist_lang';
+
+    const I18N = {
+      id: {
+        menuTitle: 'Menu Umrah',
+        menuSubtitle: 'Panduan & Checklist',
+        langLabel: 'Bahasa',
+        navPacking: 'Persiapan Umrah',
+        navCheckin: 'Persiapan Check-In',
+        navItinerary: 'Itinerary',
+        sidebarFooter: 'Data tersimpan otomatis di perangkat Anda.',
+        badgePacking: 'Persiapan Umrah',
+        badgeCheckin: 'Dokumen Perjalanan',
+        badgeItinerary: 'Jadwal Perjalanan',
+        titleMale: 'Perlengkapan Laki-Laki',
+        titleFemale: 'Perlengkapan Perempuan',
+        titleCheckin: 'Persiapan Check-In',
+        titleItinerary: 'Itinerary Umrah',
+        tabMale: 'Laki-Laki',
+        tabFemale: 'Perempuan',
+        reset: 'Reset',
+        searchPlaceholder: 'Cari barang (misal: ihram, charger, sandal)...',
+        filterAll: 'Semua',
+        filterPending: 'Belum',
+        filterDone: 'Sudah',
+        allCategories: 'Semua Kategori',
+        personalAddition: 'Tambahan Pribadi',
+        saved: 'Tersimpan',
+        emptyPending: 'Semua barang sudah tercentang.',
+        emptyDone: 'Belum ada barang yang dicentang.',
+        emptyAll: 'Daftar kosong.',
+        addPlaceholder: 'Tambah barang pribadi baru...',
+        addBtn: 'Tambah',
+        addNotePlaceholder: 'Catatan tambahan (opsional)',
+        personalNotePlaceholder: 'Tulis catatan pribadi...',
+        saveBtn: 'Simpan',
+        footerNote: 'Silahkan bagi para calon jamaah bisa disesuaikan dengan kebutuhan masing-masing jika ada yang dibutuhkan pribadi.',
+        checkinTitle: '📋 Dokumen Check-In',
+        checkinWarning: 'Mohon seluruh dokumen disimpan di <strong>tas tangan</strong> yang mudah dijangkau dan jangan dimasukkan ke dalam koper bagasi.',
+        itineraryBadge: 'Spesial Tahun Baru',
+        itineraryDates: '26 Desember 2026 – 5 Januari 2027',
+        itinerarySchedules: 'Jadwal',
+        itineraryNoteTitle: 'Catatan',
+        itineraryNoteText: 'Jadwal dapat berubah menyesuaikan kondisi penerbangan dan situasi di lapangan.',
+        resetModalTitle: 'Reset Centang?',
+        resetModalDesc: 'Semua tanda centang pada daftar ini akan dikosongkan. Barang tambahan dan catatan pribadi tetap tersimpan.',
+        cancel: 'Batal',
+        confirmReset: 'Ya, Reset',
+        statusStart: 'Mulai siapkan perlengkapan Anda.',
+        statusLess50: (p) => `${p} barang lagi untuk disiapkan.`,
+        statusLess100: (p) => `Hampir siap! Tinggal ${p} barang lagi.`,
+        statusDone: 'Alhamdulillah, semua perlengkapan siap!',
+      },
+      en: {
+        menuTitle: 'Umrah Menu',
+        menuSubtitle: 'Guide & Checklist',
+        langLabel: 'Language',
+        navPacking: 'Umrah Packing',
+        navCheckin: 'Check-In Prep',
+        navItinerary: 'Itinerary',
+        sidebarFooter: 'Data is saved automatically on your device.',
+        badgePacking: 'Umrah Preparation',
+        badgeCheckin: 'Travel Documents',
+        badgeItinerary: 'Trip Schedule',
+        titleMale: "Men's Packing List",
+        titleFemale: "Women's Packing List",
+        titleCheckin: 'Check-In Preparation',
+        titleItinerary: 'Umrah Itinerary',
+        tabMale: 'Men',
+        tabFemale: 'Women',
+        reset: 'Reset',
+        searchPlaceholder: 'Search items (e.g. ihram, charger, sandals)...',
+        filterAll: 'All',
+        filterPending: 'Pending',
+        filterDone: 'Done',
+        allCategories: 'All Categories',
+        personalAddition: 'Personal Items',
+        saved: 'Saved',
+        emptyPending: 'All items are checked.',
+        emptyDone: 'No items checked yet.',
+        emptyAll: 'List is empty.',
+        addPlaceholder: 'Add a personal item...',
+        addBtn: 'Add',
+        addNotePlaceholder: 'Additional note (optional)',
+        personalNotePlaceholder: 'Write a personal note...',
+        saveBtn: 'Save',
+        footerNote: 'Prospective pilgrims may adjust this list according to their personal needs.',
+        checkinTitle: '📋 Check-In Documents',
+        checkinWarning: 'Please keep all documents in your <strong>carry-on bag</strong> within easy reach and do not put them in checked luggage.',
+        itineraryBadge: 'New Year Special',
+        itineraryDates: 'December 26, 2026 – January 5, 2027',
+        itinerarySchedules: 'Days',
+        itineraryNoteTitle: 'Note',
+        itineraryNoteText: 'Schedules are subject to change depending on flight conditions and on-ground situations.',
+        resetModalTitle: 'Reset Checkmarks?',
+        resetModalDesc: 'All checkmarks in this list will be cleared. Custom items and personal notes will be kept.',
+        cancel: 'Cancel',
+        confirmReset: 'Yes, Reset',
+        statusStart: 'Start preparing your items.',
+        statusLess50: (p) => `${p} items left to pack.`,
+        statusLess100: (p) => `Almost ready! Only ${p} items left.`,
+        statusDone: 'Alhamdulillah, all items are ready!',
+      },
+    };
+
+    const CATEGORY_EN = {
+      'Pakaian & Ihram': 'Clothing & Ihram',
+      'Pakaian & Ibadah': 'Clothing & Prayerwear',
+      'Alas Kaki & Tas': 'Footwear & Bags',
+      'Kebersihan & Kesehatan': 'Hygiene & Health',
+      'Lainnya & Elektronik': 'Others & Electronics',
+      'Tambahan Pribadi': 'Personal Items',
+    };
+
+    const CHECKIN_DOCS_EN = {
+      'doc-paspor': 'Original Passport',
+      'doc-zairyu': 'Zairyu Card (Japan Residence Card)',
+      'doc-visa': 'Umrah Visa (Print & Digital)',
+      'doc-tiket': 'Round-trip Flight Tickets',
+    };
+
+    const ITINERARY_DATA_EN = [
+      {
+        city: 'Madinah',
+        days: [
+          { date: 'Dec 26', activity: 'Departure from Narita Airport, Japan.' },
+          { date: 'Dec 27', activity: 'Arrive in Madinah, pick-up and hotel check-in.' },
+          { date: 'Dec 28', activity: 'Free time (increase worship at Masjid Nabawi).' },
+          { date: 'Dec 29', activity: 'Madinah City Tour.' },
+          { date: 'Dec 30', activity: 'Hotel check-out and journey to Makkah.' },
+        ],
+      },
+      {
+        city: 'Makkah',
+        days: [
+          { date: 'Dec 30', activity: 'Arrive in Makkah, hotel check-in and first Umrah.' },
+          { date: 'Dec 31', activity: 'Free time (increase worship at Masjidil Haram).' },
+          { date: 'Jan 1', activity: 'Makkah City Tour and second Umrah.' },
+          { date: 'Jan 2', activity: 'Free time (increase worship at Masjidil Haram).' },
+          { date: 'Jan 3', activity: 'Free time (increase worship at Masjidil Haram).' },
+          { date: 'Jan 4', activity: 'Tawaf Wada, hotel check-out and transfer to airport.' },
+          { date: 'Jan 5', activity: 'Arrive in Japan.' },
+        ],
+      },
+    ];
+
+    const ITEM_EN = {
+      'def-1': { title: 'Ihram cloth | 1 set from travel.' },
+      'def-2': { title: 'Thobe / Jubbah 2-3 pcs or as needed.' },
+      'def-3': { title: 'Undershirts 6-10 pcs' },
+      'def-4': { title: 'Daily shirts & pants 3-4 sets' },
+      'def-5': { title: 'Underwear 8-10 pcs' },
+      'def-6': { title: 'Small towel (if needed)', note: 'Note: For bath towels, bringing a small one is recommended since hotels usually provide them.' },
+      'def-7': { title: 'Socks 5-7 pairs or as needed' },
+      'def-8': { title: 'Lightly thick jacket' },
+      'def-9': { title: 'Comfortable sandals (flip-flops or similar)' },
+      'def-10': { title: 'Small plastic bag for sandals' },
+      'def-11': { title: 'Small bag for the Mosque' },
+      'def-12': { title: 'Toiletries (soap, shampoo, toothpaste, toothbrush).', note: 'Note: Toiletries are usually also provided by the hotel.' },
+      'def-13': { title: 'Personal medicine & supplements' },
+      'def-14': { title: 'Face masks' },
+      'def-15': { title: 'Lip balm (December can be cold and windy, causing dry lips).' },
+      'def-16': { title: 'Wet & dry tissues' },
+      'def-17': { title: 'Small water bottle' },
+      'def-18': { title: 'Charger & Power Bank' },
+      'def-19': { title: '3-pin power adapter / plug' },
+      'def-20': { title: 'Small scissors (pack in checked luggage).' },
+      'def-21': { title: 'Small umbrella' },
+      'fdef-1': { title: 'White abaya for Ihram (1-2 pcs: Optional)' },
+      'fdef-2': { title: 'Mukena & prayer attire' },
+      'fdef-3': { title: 'Casual abayas 5-6 pcs or as needed for the 10-day Umrah activities.' },
+      'fdef-4': { title: 'Long-sleeve inner tops (manset) 1-2 pcs' },
+      'fdef-5': { title: 'Inner pants 4-5 pcs' },
+      'fdef-6': { title: 'Inner hijab caps (ciput) 3-4 pcs' },
+      'fdef-7': { title: 'Socks 5-7 pairs' },
+      'fdef-8': { title: 'Arm sleeves (handsocks) 3-5 pairs' },
+      'fdef-9': { title: 'Lightly thick jacket' },
+      'fdef-10': { title: 'Underwear 8-10 pcs' },
+      'fdef-11': { title: 'Sanitary pads / pantyliners' },
+      'fdef-12': { title: 'Wet & dry tissues' },
+      'fdef-13': { title: 'Towel (if needed)' },
+      'fdef-14': { title: 'Toiletries (soap, shampoo, toothpaste, toothbrush).', note: 'Bringing travel-sized toiletries is recommended since hotels usually provide them, though you are welcome to bring your own.' },
+      'fdef-15': { title: 'Lip balm (December can be cold and windy, causing dry lips).' },
+      'fdef-16': { title: 'Personal medicine, supplements & face masks' },
+      'fdef-17': { title: 'Small scissors (pack in checked luggage)' },
+      'fdef-18': { title: 'Small water bottle' },
+      'fdef-19': { title: 'Charger & Power Bank' },
+      'fdef-20': { title: '3-pin power adapter / plug' },
+      'fdef-21': { title: 'Small umbrella' },
+    };
+
+    let currentLang = 'id';
+    try {
+      const savedLang = localStorage.getItem(LANG_STORAGE_KEY);
+      if (savedLang === 'id' || savedLang === 'en') currentLang = savedLang;
+    } catch (e) {}
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.id[key] || key;
+    }
+
+    function trCategory(cat) {
+      if (currentLang === 'en') return CATEGORY_EN[cat] || cat;
+      return cat;
+    }
+
+    function trItem(item) {
+      if (currentLang === 'en' && ITEM_EN[item.id]) {
+        return {
+          ...item,
+          title: ITEM_EN[item.id].title || item.title,
+          note: ITEM_EN[item.id].note !== undefined ? ITEM_EN[item.id].note : item.note,
+        };
+      }
+      return item;
+    }
+
+    const CHECKIN_DOCS = [
+      { id: 'doc-paspor', title: 'Paspor asli' },
+      { id: 'doc-zairyu', title: 'Zairyu Card (Kartu Izin Tinggal Jepang)' },
+      { id: 'doc-visa', title: 'Visa Umrah (Print & Digital)' },
+      { id: 'doc-tiket', title: 'Tiket pesawat PP' },
+    ];
+
+    const ITINERARY_DATA = [
+      {
+        city: 'Madinah',
+        days: [
+          { date: '26 Desember', activity: 'Keberangkatan dari Narita Airport, Jepang.' },
+          { date: '27 Desember', activity: 'Tiba di Madinah, penjemputan dan check-in hotel.' },
+          { date: '28 Desember', activity: 'Free time (memperbanyak ibadah di Masjid Nabawi).' },
+          { date: '29 Desember', activity: 'City Tour Madinah.' },
+          { date: '30 Desember', activity: 'Check-out hotel dan perjalanan menuju Makkah.' },
+        ],
+      },
+      {
+        city: 'Makkah',
+        days: [
+          { date: '30 Desember', activity: 'Tiba di Makkah, check-in hotel dan pelaksanaan Umrah pertama.' },
+          { date: '31 Desember', activity: 'Free time (memperbanyak ibadah di Masjidil Haram).' },
+          { date: '1 Januari', activity: 'City Tour Makkah dan pelaksanaan Umrah kedua.' },
+          { date: '2 Januari', activity: 'Free time (memperbanyak ibadah di Masjidil Haram).' },
+          { date: '3 Januari', activity: 'Free time (memperbanyak ibadah di Masjidil Haram).' },
+          { date: '4 Januari', activity: 'Thawaf Wada, check-out hotel dan perjalanan menuju bandara.' },
+          { date: '5 Januari', activity: 'Tiba di Jepang.' },
+        ],
+      },
+    ];
+    const DEFAULT_ITEMS_BY_GENDER = {
+      male: [
+        { id: 'def-1', num: 1, category: 'Pakaian & Ihram', title: 'Kain Ihram | Dari Travel 1 set.', note: '', isCustom: false },
+        { id: 'def-2', num: 2, category: 'Pakaian & Ihram', title: 'Jubah 2-3 pcs atau Secukupnya.', note: '', isCustom: false },
+        { id: 'def-3', num: 3, category: 'Pakaian & Ihram', title: 'Kaos dalam 6-10 pcs', note: '', isCustom: false },
+        { id: 'def-4', num: 4, category: 'Pakaian & Ihram', title: 'Baju & Celana harian 3-4 pcs', note: '', isCustom: false },
+        { id: 'def-5', num: 5, category: 'Pakaian & Ihram', title: 'Celana Dalam 8-10 pcs', note: '', isCustom: false },
+        { id: 'def-7', num: 7, category: 'Pakaian & Ihram', title: 'Kaos Kaki 5-7 pcs atau secukupnya', note: '', isCustom: false },
+        { id: 'def-8', num: 8, category: 'Pakaian & Ihram', title: 'Jaket sedikit tebal', note: '', isCustom: false },
+        { id: 'def-9', num: 9, category: 'Alas Kaki & Tas', title: 'Sandal nyaman (Jepit atau semisalnya)', note: '', isCustom: false },
+        { id: 'def-10', num: 10, category: 'Alas Kaki & Tas', title: 'Kantong plastik kecil untuk Sandal', note: '', isCustom: false },
+        { id: 'def-11', num: 11, category: 'Alas Kaki & Tas', title: 'Tas Kecil untuk ke Masjid', note: '', isCustom: false },
+        {
+          id: 'def-6',
+          num: 6,
+          category: 'Kebersihan & Kesehatan',
+          title: 'Handuk kecil (jika diperlukan)',
+          note: 'Catatan: Untuk handuk mandi, jika hendak membawa sendiri disarankan yang ukuran kecil, karena di hotel biasanya sudah disediakan.',
+          isCustom: false,
+        },
+        {
+          id: 'def-12',
+          num: 12,
+          category: 'Kebersihan & Kesehatan',
+          title: 'Peralatan mandi dan bersih-bersih badan (sabun, sampo, pasta gigi dan sikat gigi).',
+          note: 'Catatan: Biasa juga disediakan peralatan mandi oleh pihak hotel.',
+          isCustom: false,
+        },
+        { id: 'def-13', num: 13, category: 'Kebersihan & Kesehatan', title: 'Obat-Obatan Pribadi dan suplemen', note: '', isCustom: false },
+        { id: 'def-14', num: 14, category: 'Kebersihan & Kesehatan', title: 'Masker', note: '', isCustom: false },
+        {
+          id: 'def-15',
+          num: 15,
+          category: 'Kebersihan & Kesehatan',
+          title: 'Lipsbam (Karena Desember biasanya suhu lumayan dingin dan berangin, sehingga membuat bibir kering).',
+          note: '',
+          isCustom: false,
+        },
+        { id: 'def-16', num: 16, category: 'Kebersihan & Kesehatan', title: 'Tisu basah dan kering', note: '', isCustom: false },
+        { id: 'def-17', num: 17, category: 'Lainnya & Elektronik', title: 'Botol Minum kecil', note: '', isCustom: false },
+        { id: 'def-18', num: 18, category: 'Lainnya & Elektronik', title: 'Charger & Power Bank', note: '', isCustom: false },
+        { id: 'def-19', num: 19, category: 'Lainnya & Elektronik', title: 'Steker atau colokan kaki 3', note: '', isCustom: false },
+        { id: 'def-20', num: 20, category: 'Lainnya & Elektronik', title: 'Gunting kecil (ditaruh dibagasi).', note: '', isCustom: false },
+        { id: 'def-21', num: 21, category: 'Lainnya & Elektronik', title: 'Payung kecil', note: '', isCustom: false },
+      ],
+      female: [
+        { id: 'fdef-1', num: 1, category: 'Pakaian & Ibadah', title: 'Abaya Putih untuk Ihram (1-2 pcs : Opsional)', note: '', isCustom: false },
+        { id: 'fdef-2', num: 2, category: 'Pakaian & Ibadah', title: 'Mukena dan Pakaian Ibadah', note: '', isCustom: false },
+        { id: 'fdef-3', num: 3, category: 'Pakaian & Ibadah', title: 'Abaya Bebas 5-6 pcs atau secukupnya untuk keperluan pelaksanaan berbagai aktifitas selama rangkaian umrah 10 hari.', note: '', isCustom: false },
+        { id: 'fdef-4', num: 4, category: 'Pakaian & Ibadah', title: 'Inner Manset panjang 1-2 pcs', note: '', isCustom: false },
+        { id: 'fdef-5', num: 5, category: 'Pakaian & Ibadah', title: 'Inner Pants 4-5 pcs', note: '', isCustom: false },
+        { id: 'fdef-6', num: 6, category: 'Pakaian & Ibadah', title: 'Inner Ciput 3-4 pcs', note: '', isCustom: false },
+        { id: 'fdef-7', num: 7, category: 'Pakaian & Ibadah', title: 'Kaos Kaki 5-7 pcs', note: '', isCustom: false },
+        { id: 'fdef-8', num: 8, category: 'Pakaian & Ibadah', title: 'Handsock 3-5 pcs', note: '', isCustom: false },
+        { id: 'fdef-9', num: 9, category: 'Pakaian & Ibadah', title: 'Jaket sedikit tebal', note: '', isCustom: false },
+        { id: 'fdef-10', num: 10, category: 'Pakaian & Ibadah', title: 'Pakaian dalam 8-10 pcs', note: '', isCustom: false },
+        { id: 'fdef-11', num: 11, category: 'Kebersihan & Kesehatan', title: 'Pembalut/pantyliner', note: '', isCustom: false },
+        { id: 'fdef-12', num: 12, category: 'Kebersihan & Kesehatan', title: 'Tisu basah & Kering', note: '', isCustom: false },
+        { id: 'fdef-13', num: 13, category: 'Kebersihan & Kesehatan', title: 'Handuk (jika diperlukan)', note: '', isCustom: false },
+        {
+          id: 'fdef-14',
+          num: 14,
+          category: 'Kebersihan & Kesehatan',
+          title: 'Peralatan Mandi dan Bersih-bersih (Sabun, Shampo, pasta gigi dan sikat gigi).',
+          note: 'Disarankan membawa yang ukuran kecil, karena di hotel biasanya sudah disediakan. Namun jika lebih nyaman punya sendiri, dipersilahkan membawa perlengkapan mandi sendiri secukupnya.',
+          isCustom: false,
+        },
+        {
+          id: 'fdef-15',
+          num: 15,
+          category: 'Kebersihan & Kesehatan',
+          title: 'Lipsbam (Karena Desember biasanya suhu lumayan dingin dan berangin, sehingga membuat bibir kering).',
+          note: '',
+          isCustom: false,
+        },
+        { id: 'fdef-16', num: 16, category: 'Kebersihan & Kesehatan', title: 'Obat-Obatan pribadi dan Suplemen / Masker', note: '', isCustom: false },
+        { id: 'fdef-17', num: 17, category: 'Lainnya & Elektronik', title: 'Gunting kecil (ditaruh di bagasi)', note: '', isCustom: false },
+        { id: 'fdef-18', num: 18, category: 'Lainnya & Elektronik', title: 'Botol minum kecil', note: '', isCustom: false },
+        { id: 'fdef-19', num: 19, category: 'Lainnya & Elektronik', title: 'Charger dan Power Bank', note: '', isCustom: false },
+        { id: 'fdef-20', num: 20, category: 'Lainnya & Elektronik', title: 'Steker atau colokan kaki 3', note: '', isCustom: false },
+        { id: 'fdef-21', num: 21, category: 'Lainnya & Elektronik', title: 'Payung kecil', note: '', isCustom: false },
+      ],
+    };
+
+    let activeGender = 'male';
+    try {
+      const savedTab = localStorage.getItem(ACTIVE_TAB_KEY);
+      if (savedTab === 'male' || savedTab === 'female') activeGender = savedTab;
+    } catch (e) {}
+
+    let activeView = 'packing';
+    try {
+      const savedView = localStorage.getItem(ACTIVE_VIEW_KEY);
+      if (savedView === 'packing' || savedView === 'checkin' || savedView === 'itinerary') activeView = savedView;
+    } catch (e) {}
+
+    let checkinState = {};
+    try {
+      const rawCheckin = localStorage.getItem(CHECKIN_STORAGE_KEY);
+      if (rawCheckin) checkinState = JSON.parse(rawCheckin) || {};
+    } catch (e) {}
+
+    let state = {
+      checkedMap: {},
+      customItems: [],
+      userNotes: {},
+      filter: 'all',
+      search: '',
+      activeCategory: 'all',
+    };
+
+    const pageTitleEl = document.getElementById('page-title');
+    const pageBadgeEl = document.getElementById('page-badge');
+    const packingHeaderControls = document.getElementById('packing-header-controls');
+    const viewPacking = document.getElementById('view-packing');
+    const viewCheckin = document.getElementById('view-checkin');
+    const viewItinerary = document.getElementById('view-itinerary');
+    const itineraryContainer = document.getElementById('itinerary-container');
+    const checkinListEl = document.getElementById('checkin-list');
+    const checkinProgressEl = document.getElementById('checkin-progress');
+    const mobileSidebar = document.getElementById('mobile-sidebar');
+    const sidebarOverlay = document.getElementById('sidebar-overlay');
+    const btnSidebarOpen = document.getElementById('btn-sidebar-open');
+    const btnSidebarClose = document.getElementById('btn-sidebar-close');
+    const sidebarNavButtons = document.querySelectorAll('.sidebar-nav-btn');
+    const genderTabButtons = document.querySelectorAll('.gender-tab');
+    const checklistContainer = document.getElementById('checklist-container');
+    const emptyState = document.getElementById('empty-state');
+    const emptyStateText = document.getElementById('empty-state-text');
+    const progressCountEl = document.getElementById('progress-count');
+    const progressPercentEl = document.getElementById('progress-percent');
+    const progressBarEl = document.getElementById('progress-bar');
+    const progressStatusEl = document.getElementById('progress-status');
+    const countAllEl = document.getElementById('count-all');
+    const countPendingEl = document.getElementById('count-pending');
+    const countDoneEl = document.getElementById('count-done');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const searchInput = document.getElementById('search-input');
+    const categoryPillsEl = document.getElementById('category-pills');
+    const addItemForm = document.getElementById('add-item-form');
+    const newItemTitleInput = document.getElementById('new-item-title');
+    const newItemNoteInput = document.getElementById('new-item-note');
+    const saveIndicator = document.getElementById('save-indicator');
+
+    const resetModal = document.getElementById('reset-modal');
+    const btnResetOpen = document.getElementById('btn-reset-open');
+    const btnResetCancel = document.getElementById('btn-reset-cancel');
+    const btnResetConfirm = document.getElementById('btn-reset-confirm');
+    const btnThemeToggle = document.getElementById('btn-theme-toggle');
+    const btnLangToggle = document.getElementById('btn-lang-toggle');
+    const metaThemeColor = document.getElementById('meta-theme-color');
+    const btnPwaInstall = document.getElementById('btn-pwa-install');
+
+    function applyStaticTranslations() {
+      document.documentElement.lang = currentLang;
+      const sbLangLabel = document.getElementById('sidebar-lang-label');
+      if (sbLangLabel) sbLangLabel.textContent = t('langLabel');
+      if (btnLangToggle) {
+        btnLangToggle.innerHTML = currentLang === 'id'
+          ? '<span class="text-forest dark:text-forest-dark">ID</span><span class="opacity-40">/</span><span class="opacity-60">EN</span>'
+          : '<span class="opacity-60">ID</span><span class="opacity-40">/</span><span class="text-forest dark:text-forest-dark">EN</span>';
+      }
+      const sbTitle = document.querySelector('#mobile-sidebar p.font-display');
+      const sbSub = document.querySelector('#mobile-sidebar p.text-\\[11px\\]');
+      const sbFooter = document.getElementById('sidebar-footer-text');
+      if (sbTitle) sbTitle.textContent = t('menuTitle');
+      if (sbSub) sbSub.textContent = t('menuSubtitle');
+      if (sbFooter) sbFooter.textContent = t('sidebarFooter');
+
+      const navPacking = document.querySelector('.sidebar-nav-btn[data-view="packing"] span');
+      const navCheckin = document.querySelector('.sidebar-nav-btn[data-view="checkin"] span');
+      const navItinerary = document.querySelector('.sidebar-nav-btn[data-view="itinerary"] span');
+      if (navPacking) navPacking.textContent = t('navPacking');
+      if (navCheckin) navCheckin.textContent = t('navCheckin');
+      if (navItinerary) navItinerary.textContent = t('navItinerary');
+
+      const maleTab = document.querySelector('.gender-tab[data-gender-tab="male"]');
+      const femaleTab = document.querySelector('.gender-tab[data-gender-tab="female"]');
+      if (maleTab) maleTab.textContent = t('tabMale');
+      if (femaleTab) femaleTab.textContent = t('tabFemale');
+
+      if (btnResetOpen) btnResetOpen.textContent = t('reset');
+      if (searchInput) searchInput.placeholder = t('searchPlaceholder');
+
+      const fAll = document.querySelector('.filter-btn[data-filter="all"]');
+      const fPending = document.querySelector('.filter-btn[data-filter="pending"]');
+      const fDone = document.querySelector('.filter-btn[data-filter="done"]');
+      if (fAll && fAll.firstChild) fAll.firstChild.textContent = t('filterAll') + ' ';
+      if (fPending && fPending.firstChild) fPending.firstChild.textContent = t('filterPending') + ' ';
+      if (fDone && fDone.firstChild) fDone.firstChild.textContent = t('filterDone') + ' ';
+
+      if (newItemTitleInput) newItemTitleInput.placeholder = t('addPlaceholder');
+      if (newItemNoteInput) newItemNoteInput.placeholder = t('addNotePlaceholder');
+      const addSubmitBtn = document.querySelector('#add-item-form button[type="submit"]');
+      if (addSubmitBtn) addSubmitBtn.textContent = t('addBtn');
+
+      const footerNote = document.querySelector('#view-packing footer p');
+      if (footerNote) footerNote.textContent = t('footerNote');
+
+      const checkinHeading = document.querySelector('#view-checkin h2');
+      const checkinWarn = document.querySelector('#view-checkin section:last-child p');
+      if (checkinHeading) checkinHeading.textContent = t('checkinTitle');
+      if (checkinWarn) checkinWarn.innerHTML = t('checkinWarning');
+
+      const itinBadge = document.querySelector('#view-itinerary section:first-child p:first-child');
+      const itinDates = document.querySelector('#view-itinerary section:first-child p:last-child');
+      const itinNoteTitle = document.querySelector('#view-itinerary section:last-child p:first-child');
+      const itinNoteText = document.querySelector('#view-itinerary section:last-child p:last-child');
+      if (itinBadge) itinBadge.textContent = t('itineraryBadge');
+      if (itinDates) itinDates.textContent = t('itineraryDates');
+      if (itinNoteTitle) itinNoteTitle.textContent = t('itineraryNoteTitle');
+      if (itinNoteText) itinNoteText.textContent = t('itineraryNoteText');
+
+      const resetTitle = document.getElementById('reset-modal-title');
+      const resetDesc = document.querySelector('#reset-modal p');
+      if (resetTitle) resetTitle.textContent = t('resetModalTitle');
+      if (resetDesc) resetDesc.textContent = t('resetModalDesc');
+      if (btnResetCancel) btnResetCancel.textContent = t('cancel');
+      if (btnResetConfirm) btnResetConfirm.textContent = t('confirmReset');
+    }
+
+    if (btnLangToggle) {
+      btnLangToggle.addEventListener('click', () => {
+        currentLang = currentLang === 'id' ? 'en' : 'id';
+        try {
+          localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+        } catch (err) {}
+        applyStaticTranslations();
+        updateGenderTabsUI();
+        renderChecklist();
+        renderCheckinDocs();
+        renderItinerary();
+        applyViewUI();
+      });
+    }
+
+    function syncThemeMeta() {
+      const isDark = document.documentElement.classList.contains('dark');
+      if (metaThemeColor) {
+        metaThemeColor.setAttribute('content', isDark ? '#121210' : '#F9F9F7');
+      }
+    }
+
+    if (btnThemeToggle) {
+      btnThemeToggle.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try {
+          localStorage.setItem('checklist_theme', isDark ? 'dark' : 'light');
+        } catch (err) {}
+        syncThemeMeta();
+      });
+    }
+    syncThemeMeta();
+
+    function loadState() {
+      state.checkedMap = {};
+      state.customItems = [];
+      state.userNotes = {};
+      state.filter = 'all';
+      state.activeCategory = 'all';
+      state.search = '';
+      if (searchInput) searchInput.value = '';
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS[activeGender]);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.checkedMap = parsed.checkedMap || {};
+          state.customItems = Array.isArray(parsed.customItems) ? parsed.customItems : [];
+          state.userNotes = parsed.userNotes || {};
+          state.filter = parsed.filter || 'all';
+        }
+      } catch (err) {
+        console.warn('Gagal memuat data dari localStorage:', err);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEYS[activeGender],
+          JSON.stringify({
+            checkedMap: state.checkedMap,
+            customItems: state.customItems,
+            userNotes: state.userNotes,
+            filter: state.filter,
+          })
+        );
+        if (saveIndicator) {
+          saveIndicator.textContent = 'Tersimpan';
+          saveIndicator.classList.remove('opacity-40');
+          saveIndicator.classList.add('opacity-100');
+          setTimeout(() => {
+            saveIndicator.classList.remove('opacity-100');
+            saveIndicator.classList.add('opacity-40');
+          }, 900);
+        }
+      } catch (err) {
+        console.warn('Gagal menyimpan data ke localStorage:', err);
+      }
+    }
+
+    function getAllItems() {
+      const defaults = DEFAULT_ITEMS_BY_GENDER[activeGender] || DEFAULT_ITEMS_BY_GENDER.male;
+      const customWithNumbers = state.customItems.map((item, idx) => ({
+        ...item,
+        num: defaults.length + idx + 1,
+      }));
+      return [...defaults, ...customWithNumbers];
+    }
+
+    function updateGenderTabsUI() {
+      if (activeView === 'packing' && pageTitleEl) {
+        pageTitleEl.textContent = activeGender === 'female' ? t('titleFemale') : t('titleMale');
+      }
+      genderTabButtons.forEach((btn) => {
+        const isActive = btn.dataset.genderTab === activeGender;
+        btn.classList.toggle('bg-forest', isActive);
+        btn.classList.toggle('dark:bg-forest-dark', isActive);
+        btn.classList.toggle('text-white', isActive);
+        btn.classList.toggle('dark:text-[#161E29]', isActive);
+        btn.classList.toggle('text-muted', !isActive);
+        btn.classList.toggle('dark:text-[#A3B0A8]', !isActive);
+      });
+    }
+
+    function escapeHtml(text) {
+      if (text === null || text === undefined) return '';
+      return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function updateSummary() {
+      const allItems = getAllItems();
+      const total = allItems.length;
+      const done = allItems.filter((item) => Boolean(state.checkedMap[item.id])).length;
+      const pending = total - done;
+      const percent = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      if (progressCountEl) progressCountEl.textContent = `${done} / ${total}`;
+      if (progressPercentEl) progressPercentEl.textContent = `${percent}%`;
+      if (progressBarEl) progressBarEl.style.width = `${percent}%`;
+      if (countAllEl) countAllEl.textContent = total;
+      if (countPendingEl) countPendingEl.textContent = pending;
+      if (countDoneEl) countDoneEl.textContent = done;
+
+      if (progressStatusEl) {
+        if (done === 0) {
+          progressStatusEl.textContent = t('statusStart');
+        } else if (percent < 50) {
+          progressStatusEl.textContent = t('statusLess50')(pending);
+        } else if (percent < 100) {
+          progressStatusEl.textContent = t('statusLess100')(pending);
+        } else {
+          progressStatusEl.textContent = t('statusDone');
+        }
+      }
+    }
+
+    function updateFilterUI() {
+      filterButtons.forEach((btn) => {
+        const isActive = btn.dataset.filter === state.filter;
+        btn.classList.toggle('border-forest', isActive);
+        btn.classList.toggle('dark:border-forest-dark', isActive);
+        btn.classList.toggle('text-ink', isActive);
+        btn.classList.toggle('dark:text-white', isActive);
+        btn.classList.toggle('border-transparent', !isActive);
+        btn.classList.toggle('text-muted', !isActive);
+        btn.classList.toggle('dark:text-[#8E8E86]', !isActive);
+      });
+    }
+
+    function renderCategoryPills(allItems) {
+      if (!categoryPillsEl) return;
+      const cats = ['all', ...new Set(allItems.map((i) => i.category || 'Tambahan Pribadi'))];
+      categoryPillsEl.innerHTML = cats
+        .map((cat) => {
+          const isActive = state.activeCategory === cat;
+          const label = cat === 'all' ? t('allCategories') : trCategory(cat);
+          return `
+            <button
+              type="button"
+              data-category="${escapeHtml(cat)}"
+              class="ghibli-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer ${
+                isActive
+                  ? 'bg-forest dark:bg-forest-dark text-white dark:text-[#161E29]'
+                  : 'bg-sheet dark:bg-[#232F2B] text-ink dark:text-[#D5DDD8] hover:bg-forest-light dark:hover:bg-[#2E3C37]'
+              }"
+            >
+              ${escapeHtml(label)}
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function renderChecklist() {
+      const allItems = getAllItems();
+      renderCategoryPills(allItems);
+
+      const query = (state.search || '').trim().toLowerCase();
+      const filteredItems = allItems.filter((item) => {
+        const checked = Boolean(state.checkedMap[item.id]);
+        if (state.filter === 'pending' && checked) return false;
+        if (state.filter === 'done' && !checked) return false;
+        if (state.activeCategory !== 'all' && (item.category || 'Tambahan Pribadi') !== state.activeCategory) return false;
+        if (query) {
+          const hay = `${item.title} ${item.note || ''} ${state.userNotes[item.id] || ''} ${item.category || ''}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      checklistContainer.innerHTML = '';
+
+      if (filteredItems.length === 0) {
+        emptyState.classList.remove('hidden');
+        if (state.filter === 'pending') {
+          emptyStateText.textContent = t('emptyPending');
+        } else if (state.filter === 'done') {
+          emptyStateText.textContent = t('emptyDone');
+        } else {
+          emptyStateText.textContent = t('emptyAll');
+        }
+      } else {
+        emptyState.classList.add('hidden');
+      }
+
+      // Kelompokkan item berdasarkan kategori
+      const groups = new Map();
+      filteredItems.forEach((item) => {
+        const cat = item.category || 'Tambahan Pribadi';
+        if (!groups.has(cat)) groups.set(cat, []);
+        groups.get(cat).push(item);
+      });
+
+      groups.forEach((items, categoryName) => {
+        const section = document.createElement('section');
+
+        const doneInGroup = items.filter((i) => Boolean(state.checkedMap[i.id])).length;
+        const header = document.createElement('div');
+        header.className = 'flex items-center justify-between px-4 sm:px-5 py-2.5 bg-forest-light/75 dark:bg-[#1B2421] border-y-2 border-ink/10 dark:border-[#394641] first:border-t-0';
+        header.innerHTML = `
+          <h2 class="font-display text-xs font-bold uppercase tracking-[0.08em] text-forest dark:text-forest-dark">
+            ${escapeHtml(trCategory(categoryName))}
+          </h2>
+          <span class="text-[11px] font-bold tabular-nums text-forest/80 dark:text-forest-dark/80 bg-sheet/80 dark:bg-[#232F2B] px-2 py-0.5 rounded-full border border-forest/20 dark:border-forest-dark/20">
+            ${doneInGroup}/${items.length}
+          </span>
+        `;
+        section.appendChild(header);
+
+        const list = document.createElement('div');
+        list.className = 'divide-y divide-line dark:divide-[#262622]';
+        items.forEach((rawItem, index) => {
+          const item = trItem(rawItem);
+          const isChecked = Boolean(state.checkedMap[item.id]);
+          const personalNote = state.userNotes[item.id] || '';
+
+          const row = document.createElement('div');
+          row.className = `check-row animate-in-row px-4 sm:px-5 py-3.5 hover:bg-paper/50 dark:hover:bg-white/[0.025] transition-colors ${isChecked ? 'is-checked' : ''}`;
+          row.style.animationDelay = `${Math.min(index * 18, 180)}ms`;
+
+          row.innerHTML = `
+            <div class="flex items-start gap-3.5">
+              <!-- Checkbox dengan area sentuh nyaman -->
+              <button
+                type="button"
+                data-toggle-id="${item.id}"
+                aria-label="${isChecked ? 'Batalkan centang' : 'Centang'} ${escapeHtml(item.title)}"
+                class="check-box mt-0.5 w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 cursor-pointer focus:outline-none focus:ring-2 focus:ring-forest/35 dark:focus:ring-forest-dark/35 ${
+                  isChecked
+                    ? 'bg-forest dark:bg-forest-dark border-ink dark:border-forest-dark text-white dark:text-[#161E29]'
+                    : 'bg-sheet dark:bg-[#19211E] border-ink/60 dark:border-[#5D6E66] hover:border-forest dark:hover:border-forest-dark text-white'
+                }"
+              >
+                <svg class="check-icon w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </button>
+
+              <!-- Content -->
+              <div class="flex-1 min-w-0">
+                <div class="flex items-start justify-between gap-2.5">
+                  <div data-toggle-id="${item.id}" class="cursor-pointer select-none flex-1">
+                    <p class="item-title text-[14.5px] font-medium leading-snug text-ink dark:text-[#EDEDEA]">
+                      ${escapeHtml(item.title)}
+                    </p>
+                  </div>
+
+                  <!-- Action Buttons (selalu jelas tapi tetap rapi) -->
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button
+                      type="button"
+                      data-note-toggle="${item.id}"
+                      title="Catatan pribadi"
+                      aria-label="Catatan pribadi"
+                      class="p-1.5 rounded-md text-muted/70 hover:text-ink hover:bg-paper dark:text-[#73736B] dark:hover:text-white dark:hover:bg-white/10 transition cursor-pointer"
+                    >
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                      </svg>
+                    </button>
+                    ${
+                      item.isCustom
+                        ? `
+                          <button
+                            type="button"
+                            data-delete-id="${item.id}"
+                            title="Hapus"
+                            aria-label="Hapus item"
+                            class="p-1.5 rounded-md text-muted/70 hover:text-rose-600 hover:bg-rose-50 dark:text-[#73736B] dark:hover:text-rose-400 dark:hover:bg-rose-500/10 transition cursor-pointer"
+                          >
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                          </button>
+                        `
+                        : ''
+                    }
+                  </div>
+                </div>
+
+                <!-- Default Note -->
+                ${
+                  item.note
+                    ? `<p class="item-note mt-1 text-xs text-muted dark:text-[#8E8E86] leading-relaxed">${escapeHtml(item.note)}</p>`
+                    : ''
+                }
+
+                <!-- Personal Note Display -->
+                ${
+                  personalNote
+                    ? `<p class="item-note mt-1.5 inline-block px-2 py-0.5 rounded bg-forest-light dark:bg-forest-dark/15 text-xs text-forest dark:text-forest-dark leading-relaxed">${escapeHtml(personalNote)}</p>`
+                    : ''
+                }
+
+                <!-- Inline Note Editor -->
+                <div id="note-editor-${item.id}" class="hidden mt-2.5">
+                  <div class="flex items-center gap-2">
+                    <input
+                      type="text"
+                      id="note-input-${item.id}"
+                      value="${escapeHtml(personalNote)}"
+                      placeholder="${escapeHtml(t('personalNotePlaceholder'))}"
+                      class="flex-1 bg-paper dark:bg-[#141412] border border-line dark:border-[#2E2E2A] rounded-md px-2.5 py-1.5 text-base sm:text-xs text-ink dark:text-white placeholder:text-muted/60 focus:outline-none focus:border-forest dark:focus:border-forest-dark"
+                    />
+                    <button
+                      type="button"
+                      data-note-save="${item.id}"
+                      class="px-2.5 py-1.5 rounded-md text-xs font-medium bg-forest text-white dark:bg-forest-dark dark:text-[#11110F] hover:opacity-90 cursor-pointer"
+                    >
+                      ${escapeHtml(t('saveBtn'))}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+
+          list.appendChild(row);
+        });
+
+        section.appendChild(list);
+        checklistContainer.appendChild(section);
+      });
+
+      updateSummary();
+      updateFilterUI();
+    }
+
+    checklistContainer.addEventListener('click', (e) => {
+      const toggleTarget = e.target.closest('[data-toggle-id]');
+      if (toggleTarget) {
+        const id = toggleTarget.dataset.toggleId;
+        state.checkedMap[id] = !state.checkedMap[id];
+        saveState();
+        renderChecklist();
+        return;
+      }
+
+      const deleteTarget = e.target.closest('[data-delete-id]');
+      if (deleteTarget) {
+        const id = deleteTarget.dataset.deleteId;
+        state.customItems = state.customItems.filter((item) => item.id !== id);
+        delete state.checkedMap[id];
+        delete state.userNotes[id];
+        saveState();
+        renderChecklist();
+        return;
+      }
+
+      const noteToggle = e.target.closest('[data-note-toggle]');
+      if (noteToggle) {
+        const id = noteToggle.dataset.noteToggle;
+        const editor = document.getElementById(`note-editor-${id}`);
+        if (editor) {
+          editor.classList.toggle('hidden');
+          if (!editor.classList.contains('hidden')) {
+            const input = document.getElementById(`note-input-${id}`);
+            if (input) input.focus();
+          }
+        }
+        return;
+      }
+
+      const noteSave = e.target.closest('[data-note-save]');
+      if (noteSave) {
+        const id = noteSave.dataset.noteSave;
+        const input = document.getElementById(`note-input-${id}`);
+        if (input) {
+          const val = input.value.trim();
+          if (val) {
+            state.userNotes[id] = val;
+          } else {
+            delete state.userNotes[id];
+          }
+          saveState();
+          renderChecklist();
+        }
+      }
+    });
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.filter = btn.dataset.filter;
+        renderChecklist();
+      });
+    });
+
+    genderTabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextGender = btn.dataset.genderTab;
+        if (nextGender === activeGender) return;
+        activeGender = nextGender;
+        try {
+          localStorage.setItem(ACTIVE_TAB_KEY, activeGender);
+        } catch (err) {}
+        loadState();
+        updateGenderTabsUI();
+        renderChecklist();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        state.search = e.target.value;
+        renderChecklist();
+      });
+    }
+
+    if (categoryPillsEl) {
+      categoryPillsEl.addEventListener('click', (e) => {
+        const pill = e.target.closest('[data-category]');
+        if (!pill) return;
+        state.activeCategory = pill.dataset.category;
+        renderChecklist();
+      });
+    }
+
+    if (addItemForm) {
+      addItemForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = newItemTitleInput.value.trim();
+        const note = newItemNoteInput.value.trim();
+        if (!title) return;
+
+        state.customItems.push({
+          id: 'custom-' + Date.now(),
+          category: 'Tambahan Pribadi',
+          title,
+          note,
+          isCustom: true,
+        });
+        newItemTitleInput.value = '';
+        newItemNoteInput.value = '';
+        state.activeCategory = 'all';
+        saveState();
+        renderChecklist();
+      });
+    }
+
+    function openResetModal() {
+      if (!resetModal) return;
+      resetModal.classList.remove('hidden');
+      resetModal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      if (!resetModal) return;
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+    }
+
+    if (btnResetOpen) btnResetOpen.addEventListener('click', openResetModal);
+    if (btnResetCancel) btnResetCancel.addEventListener('click', closeResetModal);
+    if (resetModal) {
+      resetModal.addEventListener('click', (e) => {
+        if (e.target === resetModal) closeResetModal();
+      });
+    }
+
+    if (btnResetConfirm) {
+      btnResetConfirm.addEventListener('click', () => {
+        state.checkedMap = {};
+        saveState();
+        closeResetModal();
+        renderChecklist();
+      });
+    }
+
+    function openSidebar() {
+      if (sidebarOverlay) sidebarOverlay.classList.remove('hidden');
+      if (mobileSidebar) mobileSidebar.classList.remove('-translate-x-full');
+    }
+
+    function closeSidebar() {
+      if (sidebarOverlay) sidebarOverlay.classList.add('hidden');
+      if (mobileSidebar) mobileSidebar.classList.add('-translate-x-full');
+    }
+
+    if (btnSidebarOpen) btnSidebarOpen.addEventListener('click', openSidebar);
+    if (btnSidebarClose) btnSidebarClose.addEventListener('click', closeSidebar);
+    if (sidebarOverlay) sidebarOverlay.addEventListener('click', closeSidebar);
+
+    function saveCheckinState() {
+      try {
+        localStorage.setItem(CHECKIN_STORAGE_KEY, JSON.stringify(checkinState));
+      } catch (err) {
+        console.warn('Gagal menyimpan status dokumen check-in:', err);
+      }
+    }
+
+    function renderCheckinDocs() {
+      if (!checkinListEl) return;
+      const doneCount = CHECKIN_DOCS.filter((doc) => Boolean(checkinState[doc.id])).length;
+      if (checkinProgressEl) {
+        checkinProgressEl.textContent = `${doneCount}/${CHECKIN_DOCS.length}`;
+      }
+
+      checkinListEl.innerHTML = CHECKIN_DOCS.map((doc, idx) => {
+        const isChecked = Boolean(checkinState[doc.id]);
+        const docTitle = currentLang === 'en' ? (CHECKIN_DOCS_EN[doc.id] || doc.title) : doc.title;
+        return `
+          <div class="check-row animate-in-row px-4 sm:px-5 py-3.5 hover:bg-paper/50 dark:hover:bg-white/[0.025] transition-colors ${isChecked ? 'is-checked' : ''}" style="animation-delay: ${idx * 25}ms">
+            <div class="flex items-center gap-3.5 cursor-pointer" data-checkin-id="${doc.id}">
+              <button
+                type="button"
+                aria-label="${isChecked ? 'Batalkan centang' : 'Centang'} ${escapeHtml(docTitle)}"
+                class="check-box w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 cursor-pointer ${
+                  isChecked
+                    ? 'bg-forest dark:bg-forest-dark border-ink dark:border-forest-dark text-white dark:text-[#161E29]'
+                    : 'bg-sheet dark:bg-[#19211E] border-ink/60 dark:border-[#5D6E66] hover:border-forest dark:hover:border-forest-dark text-white'
+                }"
+              >
+                <svg class="check-icon w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </button>
+              <p class="item-title text-[14.5px] font-medium leading-snug text-ink dark:text-[#EDEDEA] flex-1">
+                ${escapeHtml(docTitle)}
+              </p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    if (checkinListEl) {
+      checkinListEl.addEventListener('click', (e) => {
+        const target = e.target.closest('[data-checkin-id]');
+        if (!target) return;
+        const id = target.dataset.checkinId;
+        checkinState[id] = !checkinState[id];
+        saveCheckinState();
+        renderCheckinDocs();
+      });
+    }
+
+    function renderItinerary() {
+      if (!itineraryContainer) return;
+      const data = currentLang === 'en' ? ITINERARY_DATA_EN : ITINERARY_DATA;
+      itineraryContainer.innerHTML = data.map((group) => `
+        <section class="ghibli-card bg-sheet dark:bg-[#222B28] rounded-3xl overflow-hidden">
+          <div class="flex items-center justify-between px-5 py-3 bg-forest-light/75 dark:bg-[#1B2421] border-b-2 border-ink/10 dark:border-[#394641]">
+            <h2 class="font-display text-xs font-bold uppercase tracking-[0.1em] text-forest dark:text-forest-dark">
+              ${escapeHtml(group.city)}
+            </h2>
+            <span class="text-[11px] font-bold text-forest/80 dark:text-forest-dark/80 bg-sheet/80 dark:bg-[#232F2B] px-2.5 py-0.5 rounded-full border border-forest/20 dark:border-forest-dark/20">
+              ${group.days.length} ${escapeHtml(t('itinerarySchedules'))}
+            </span>
+          </div>
+          <div class="divide-y divide-ink/10 dark:divide-[#2E3834]">
+            ${group.days
+              .map(
+                (day, idx) => `
+              <div class="animate-in-row flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4 px-4 sm:px-5 py-3.5 hover:bg-paper/50 dark:hover:bg-white/[0.025] transition-colors" style="animation-delay: ${idx * 20}ms">
+                <span class="sm:w-32 shrink-0 font-display text-xs font-bold uppercase tracking-wide text-forest dark:text-forest-dark">
+                  ${escapeHtml(day.date)}
+                </span>
+                <p class="text-[14px] font-medium leading-snug text-ink dark:text-[#EDEDEA]">
+                  ${escapeHtml(day.activity)}
+                </p>
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+        </section>
+      `).join('');
+    }
+
+    function applyViewUI() {
+      const isPacking = activeView === 'packing';
+      const isCheckin = activeView === 'checkin';
+      const isItinerary = activeView === 'itinerary';
+
+      if (viewPacking) viewPacking.classList.toggle('hidden', !isPacking);
+      if (packingHeaderControls) packingHeaderControls.classList.toggle('hidden', !isPacking);
+      if (viewCheckin) viewCheckin.classList.toggle('hidden', !isCheckin);
+      if (viewItinerary) viewItinerary.classList.toggle('hidden', !isItinerary);
+      if (btnResetOpen) btnResetOpen.classList.toggle('hidden', !isPacking);
+
+      if (pageBadgeEl) {
+        pageBadgeEl.textContent = isCheckin
+          ? t('badgeCheckin')
+          : isItinerary
+            ? t('badgeItinerary')
+            : t('badgePacking');
+      }
+      if (pageTitleEl) {
+        pageTitleEl.textContent = isCheckin
+          ? t('titleCheckin')
+          : isItinerary
+            ? t('titleItinerary')
+            : (activeGender === 'female' ? t('titleFemale') : t('titleMale'));
+      }
+      if (pageTitleEl) {
+        pageTitleEl.textContent = isCheckin
+          ? 'Persiapan Check-In'
+          : isItinerary
+            ? 'Itinerary Umrah'
+            : (activeGender === 'female' ? 'Perlengkapan Perempuan' : 'Perlengkapan Laki-Laki');
+      }
+
+      sidebarNavButtons.forEach((btn) => {
+        const active = btn.dataset.view === activeView;
+        btn.classList.toggle('bg-forest', active);
+        btn.classList.toggle('dark:bg-forest-dark', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('dark:text-[#161E29]', active);
+        btn.classList.toggle('text-ink', !active);
+        btn.classList.toggle('dark:text-[#D5DDD8]', !active);
+        btn.classList.toggle('hover:bg-forest-light', !active);
+        btn.classList.toggle('dark:hover:bg-[#2A3732]', !active);
+      });
+    }
+
+    sidebarNavButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeView = btn.dataset.view;
+        try {
+          localStorage.setItem(ACTIVE_VIEW_KEY, activeView);
+        } catch (e) {}
+        applyViewUI();
+        closeSidebar();
+      });
+    });
+
+    loadState();
+    applyStaticTranslations();
+    updateGenderTabsUI();
+    renderChecklist();
+    renderCheckinDocs();
+    renderItinerary();
+    applyViewUI();
+
+    // PWA Setup (Dynamic Manifest & Service Worker)
+    (function setupPWA() {
+      const iconSvg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+          <rect width="192" height="192" rx="32" fill="#1F4D3F"/>
+          <path d="M56 100l28 28 56-64" fill="none" stroke="#F9F9F7" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      `.trim();
+      const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+
+      const manifest = {
+        name: 'Checklist Perlengkapan Laki-Laki',
+        short_name: 'Checklist Umrah',
+        description: 'Daftar ceklis perlengkapan perjalanan & umrah laki-laki dengan penyimpanan lokal.',
+        start_url: location.href,
+        display: 'standalone',
+        background_color: '#F9F9F7',
+        theme_color: '#1F4D3F',
+        icons: [
+          { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+          { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+        ]
+      };
+
+      try {
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+        const manifestLink = document.createElement('link');
+        manifestLink.rel = 'manifest';
+        manifestLink.href = URL.createObjectURL(manifestBlob);
+        document.head.appendChild(manifestLink);
+
+        const appleIcon = document.createElement('link');
+        appleIcon.rel = 'apple-touch-icon';
+        appleIcon.href = iconUrl;
+        document.head.appendChild(appleIcon);
+      } catch (err) {}
+
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        const swCode = `
+          const CACHE_NAME = 'checklist-umrah-offline-v1';
+          const CORE_ASSETS = [
+            './',
+            'https://cdn.tailwindcss.com'
+          ];
+
+          self.addEventListener('install', (event) => {
+            event.waitUntil(
+              caches.open(CACHE_NAME).then((cache) => {
+                return cache.addAll(CORE_ASSETS).catch(() => {});
+              })
+            );
+            self.skipWaiting();
+          });
+
+          self.addEventListener('activate', (event) => {
+            event.waitUntil(
+              caches.keys().then((keys) =>
+                Promise.all(
+                  keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
+                )
+              )
+            );
+            self.clients.claim();
+          });
+
+          // Strategi Offline-First: Cache-First dengan pembaruan di latar belakang
+          self.addEventListener('fetch', (event) => {
+            if (event.request.method !== 'GET') return;
+
+            event.respondWith(
+              caches.match(event.request).then((cachedResponse) => {
+                const fetchPromise = fetch(event.request)
+                  .then((networkResponse) => {
+                    if (networkResponse && (networkResponse.status === 200 || networkResponse.type === 'opaque')) {
+                      const responseToCache = networkResponse.clone();
+                      caches.open(CACHE_NAME).then((cache) => {
+                        cache.put(event.request, responseToCache);
+                      });
+                    }
+                    return networkResponse;
+                  })
+                  .catch(() => cachedResponse);
+
+                return cachedResponse || fetchPromise;
+              })
+            );
+          });
+        `;
+        try {
+          const swBlob = new Blob([swCode], { type: 'text/javascript' });
+          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+        } catch (err) {}
+      }
+
+      let deferredPrompt = null;
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (btnPwaInstall) {
+          btnPwaInstall.classList.remove('hidden');
+          btnPwaInstall.classList.add('inline-flex');
+        }
+      });
+
+      if (btnPwaInstall) {
+        btnPwaInstall.addEventListener('click', async () => {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          btnPwaInstall.classList.add('hidden');
+          btnPwaInstall.classList.remove('inline-flex');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
